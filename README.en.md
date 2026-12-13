@@ -56,7 +56,7 @@ Reading and writing share the same position.
 
 | Method | Role |
 |---|---|
-| `input($data)` / `output()` | Set / get the data. `output()` returns from the start up to the current position (including the byte with a partial bit) |
+| `input($data)` / `output($offset = 0)` | Set the buffer or return its prefix through the cursor, including a partial byte. The byte offset skips bytes from the start of this prefix. Negative offsets count from its end. |
 | `getOffset()` / `setOffset($byte, $bit)` / `incrementOffset($byte, $bit)` / `byteAlign()` / `hasNextData($byte, $bit)` | Get, set and move the position, round up to a byte boundary, check the remaining data |
 | `getUI8` `getSI8` `getUI16BE` `getUI24BE` `getUI32BE` `getUI64BE` (with `SI` and `LE` variants) | Read integers. BE is big endian, LE is little endian, SI is signed (two's complement) |
 | `getData($len)` / `getDataUntil($delim)` | Read bytes |

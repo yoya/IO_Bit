@@ -27,10 +27,10 @@ class IO_Bit {
         if ($this->_bit_offset > 0) {
             $output_len++;
         }
-        if (strlen($this->_data) == $output_len) {
-            return $this->_data;
-        }
-        return substr($this->_data, $offset, $output_len);
+        // Apply the byte offset to the visible prefix, even at EOF.
+        $data = (strlen($this->_data) == $output_len) ?
+            $this->_data : substr($this->_data, 0, $output_len);
+        return ($offset == 0) ? $data : (string) substr($data, $offset);
     }
 
     /*
