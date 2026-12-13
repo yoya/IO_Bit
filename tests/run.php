@@ -458,6 +458,11 @@ $w->setOffset(3, 0);
 check('output up to offset', 'ABC', $w->output());
 $w->setOffset(2, 1);
 check('output up to partial byte', 'ABC', $w->output());
+check('output with offset and partial byte', 'BC', $w->output(1));
+check('output past cursor', '', $w->output(4));
+check('output negative offset relative to cursor', 'C', $w->output(-1));
+$w->setOffset(6, 0);
+check('output with offset at EOF', 'CDEF', $w->output(2));
 
 /*
  * set (overwrite in place, offset unchanged)

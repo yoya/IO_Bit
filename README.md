@@ -58,7 +58,7 @@ $reader->getSIBits(5);          // -2
 
 | メソッド | 役割 |
 |---|---|
-| `input($data)` / `output()` | データを渡す / 取り出す。`output()` は先頭から現在の位置まで (途中のビットを含むバイトまで) を返す |
+| `input($data)` / `output($offset = 0)` | 先頭から現在位置まで (途中のビットを含むバイトまで) が出力範囲です。この範囲の先頭から指定バイト数を飛ばします。負数は範囲の末尾から数えます。 |
 | `getOffset()` / `setOffset($byte, $bit)` / `incrementOffset($byte, $bit)` / `byteAlign()` / `hasNextData($byte, $bit)` | 位置の取得・設定・移動、バイト境界への切り上げ、残りデータの確認 |
 | `getUI8` `getSI8` `getUI16BE` `getUI24BE` `getUI32BE` `getUI64BE` (`SI` 版、`LE` 版あり) | 整数の読み込み。BE はビッグエンディアン、LE はリトルエンディアン、SI は符号付き (2 の補数) |
 | `getData($len)` / `getDataUntil($delim)` | バイト列の読み込み |
